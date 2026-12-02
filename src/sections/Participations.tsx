@@ -21,10 +21,17 @@ function Cover({ x }: { x: Participation }) {
   return (
     <div className="relative aspect-[16/9] overflow-hidden rounded-xl">
       {x.image ? (
-        <>
-          <img src={x.image} alt={`${x.title}`} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 ease-smooth group-hover:scale-[1.03]" />
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" />
-        </>
+        <div className="relative h-full w-full bg-soft">
+          {/* Event banners come in any shape (often very wide): show the whole image, over a blurred copy that fills the frame. */}
+          <img src={x.image} alt="" aria-hidden loading="lazy" decoding="async" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-60 blur-2xl" />
+          <img
+            src={x.image}
+            alt={`${x.title} — ${x.organizer}`}
+            loading="lazy"
+            decoding="async"
+            className="relative h-full w-full object-contain transition duration-700 ease-smooth group-hover:scale-[1.03]"
+          />
+        </div>
       ) : (
         <div className={`relative h-full w-full bg-gradient-to-br ${tone(x)}`}>
           {/* faint grid + glow, purely decorative */}
@@ -42,10 +49,12 @@ function Cover({ x }: { x: Participation }) {
           </div>
         </div>
       )}
-      <span className="absolute top-3 left-3 flex flex-col items-center rounded-lg bg-white/95 px-2.5 py-1 text-center shadow-card ring-1 ring-line">
-        <span className="text-[0.62rem] font-semibold tracking-wider text-brand-700 uppercase">{month}</span>
-        <span className="text-sm leading-none font-bold text-ink">{year}</span>
-      </span>
+      {!x.image && (
+        <span className="absolute top-3 left-3 flex flex-col items-center rounded-lg bg-white/95 px-2.5 py-1 text-center shadow-card ring-1 ring-line">
+          <span className="text-[0.62rem] font-semibold tracking-wider text-brand-700 uppercase">{month}</span>
+          <span className="text-sm leading-none font-bold text-ink">{year}</span>
+        </span>
+      )}
     </div>
   )
 }

@@ -275,6 +275,39 @@
       "live": "https://warrant.services"
     },
     {
+      "name": "BreatheWise",
+      "category": "AI air-quality assistant",
+      "status": "Completed",
+      "period": "Nov 2026",
+      "role": "Solo — design, build and deploy",
+      "summary": "A Gemini-powered urban air-quality assistant that turns live AQI, the 24-hour forecast and a family’s lifestyle into a personal plan for surviving winter smog.",
+      "overview": "Every winter, still air traps pollution near the ground, and families get an AQI number but not the answers they need: when it is safe to open the windows or let children play outside, what they can do inside their home on their budget, and which daily choices make the air worse.\n\nBreatheWise combines live air-quality data, the 24-hour pollution forecast and each household’s profile, then uses Gemini to write a personal plan: a low-emission routine timed around the cleanest hours, indoor air fixes with cost and effect, and greener swaps with the CO₂ they save. Built for the Prompt Wars “Urban Air Quality Assistant” challenge and deployed on Google Cloud Run.",
+      "points": [
+        "Built a live air dashboard: real-time US AQI, six pollutants against WHO limits, a 24-hour forecast with the cleanest and worst three-hour windows, a cigarettes-per-day equivalent and an automatic smog-emergency mode above AQI 200.",
+        "Used Gemini structured output (strict JSON schema) for personalised daily plans, streaming multi-turn chat over Server-Sent Events, and plain-language explanations that must quote the computed figures exactly.",
+        "Wrote a transparent, deterministic impact model — CO₂ and PM2.5 for 14 travel modes, cooking and heating fuels, and inhaled dose adjusted for purifiers and N95 masks — shown in an interactive Impact Lab.",
+        "Made it reliable and inclusive: automatic fallback across Gemini models and to a rule-based planner, answers in 12 languages, keyboard and screen-reader support, and a household profile stored only in the browser.",
+        "Hardened the Node.js + Express API with a strict CSP, input whitelisting, per-IP rate limits and server-side secrets; containerised it for Cloud Run with Secret Manager and covered it with 18 unit and API tests."
+      ],
+      "tech": [
+        "Node.js",
+        "Express",
+        "Gemini (@google/genai)",
+        "Vertex AI",
+        "Google Air Quality API",
+        "Cloud Run",
+        "Secret Manager",
+        "JavaScript",
+        "Docker"
+      ],
+      "image": "/projects/breathewise.jpg",
+      "gallery": [
+        "/projects/breathewise-daily-plan.jpg",
+        "/projects/breathewise-impact-lab.jpg"
+      ],
+      "repo": "https://github.com/Software-Cookie/BreatheWise"
+    },
+    {
       "name": "LedgerFlow",
       "category": "Event-driven payments platform",
       "status": "Completed",
@@ -749,8 +782,8 @@
       "organizer": "Google",
       "date": "Nov 2026",
       "type": "Hackathon",
-      "description": "Built and shipped Warrant, an authorization layer for AI agents, on Google Cloud — Cloud Run, Cloud SQL, Cloud KMS and Gemini on Vertex AI — with a live deployment at warrant.services.",
-      "image": "/projects/warrant.jpg",
+      "description": "Google’s Startup Buildathon India 2026, run by Google DeepMind and Google Cloud. Built and shipped Warrant — an authorization layer for AI agents — on Cloud Run, Cloud SQL, Cloud KMS and Gemini on Vertex AI.",
+      "image": "/events/google-startup-buildathon.webp",
       "link": "#project/warrant"
     },
     {
@@ -758,45 +791,45 @@
       "organizer": "TiE Global Summit",
       "date": "Nov 2026",
       "type": "Hackathon",
-      "description": "Hackathon at the TiE Global Summit, where teams build startup-ready product prototypes and present them to founders and mentors.",
-      "image": "",
-      "link": ""
+      "description": "BUILD 2036, the official hackathon of the 11th TiE Global Summit, co-built with Hack2skill — a global hackathon for building AI-enabled solutions for the decade ahead, with the finale at the summit in Indore.",
+      "image": "/events/build-2036.webp",
+      "link": "https://hack2skill.com/event/build2036"
     },
     {
       "title": "Hack with Hyderabad 4.0",
       "organizer": "Devnovate",
       "date": "Nov 2026",
       "type": "Hackathon",
-      "description": "The fourth edition of Hyderabad’s community hackathon by Devnovate — designing, building and demoing a working prototype within the event.",
-      "image": "",
-      "link": ""
+      "description": "An 8-hour, in-person hackathon by Devnovate and Hack With India at the Microsoft office in Hyderabad, with teams of 2–6 building and demoing working prototypes.",
+      "image": "/events/hack-with-hyderabad-4.jpg",
+      "link": "https://devnovate.co/event/hack-with-hyderabad-40"
     },
     {
       "title": "Build with AI Virtual Hackathon",
       "organizer": "Google",
       "date": "Oct 2026",
       "type": "Hackathon",
-      "description": "Google’s online hackathon for building applications with Gemini and Google’s AI developer tools.",
-      "image": "",
-      "link": ""
+      "description": "Build with AI: Code for Communities (2nd edition) — Google Cloud’s India-wide hackathon for building AI solutions to local community challenges with Gemini and Google AI.",
+      "image": "/events/build-with-ai.webp",
+      "link": "https://hack2skill.com/event/codeforcommunities2"
     },
     {
       "title": "DevFest 2026 Hyderabad",
       "organizer": "Google Cloud",
       "date": "Oct 2026",
       "type": "Conference",
-      "description": "Google Developer Groups’ annual developer conference in Hyderabad — sessions on cloud, AI and modern app development from Google experts and the community.",
-      "image": "",
-      "link": ""
+      "description": "GDG Hyderabad’s DevFest 2026 at JRC Convention Centre — 3,000+ developers across AI, Cloud, DevOps & Security and Android tracks, with talks from Google experts and the community.",
+      "image": "/events/devfest-hyderabad-2026.jpg",
+      "link": "https://www.deccanchronicle.com/technology/in-other-news/gdg-hyderabad-successfully-concludes-devfest-2026-uniting-over-3000-developers-in-telanganas-largest-tech-gathering-1998493"
     },
     {
       "title": "Build with Gemini Workshop",
       "organizer": "Google Cloud",
       "date": "Oct 2026",
       "type": "Workshop",
-      "description": "Hands-on workshop building applications with the Gemini API and Google Cloud’s AI tooling.",
-      "image": "",
-      "link": ""
+      "description": "Google Cloud’s hands-on workshop on building, deploying and scaling AI agents with Gemini — from no-code agents to code-first apps.",
+      "image": "/events/build-with-gemini.jpg",
+      "link": "https://cloud.google.com/events/build-with-gemini-2026"
     }
   ],
   "education": [
