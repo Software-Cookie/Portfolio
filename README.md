@@ -1,4 +1,20 @@
-# Sivaprasad Pearlapaati — Portfolio
+<div align="center">
+
+<img src=".github/assets/banner.svg" alt="Sivaprasad Pearlapaati: portfolio" width="100%">
+
+<br>
+
+[![Live site sivaprasad.live](https://img.shields.io/badge/Live_site_sivaprasad.live-7aa2c8?style=for-the-badge&logo=vercel&logoColor=white)](https://sivaprasad.live)
+![React 19](https://img.shields.io/badge/React_19-1e3a5f?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-1e3a5f?style=for-the-badge&logo=typescript&logoColor=3178C6)
+![Vite 8](https://img.shields.io/badge/Vite_8-1e3a5f?style=for-the-badge&logo=vite&logoColor=9135FF)
+![Tailwind v4](https://img.shields.io/badge/Tailwind_v4-1e3a5f?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8)
+
+**[Highlights](#highlights) · [Tech stack](#tech-stack) · [Run locally](#run-locally) · [Updating content](#updating-content)**
+
+</div>
+
+<br>
 
 A clean, light personal portfolio in white and light blue. Projects appear as a grid of website-style preview cards; each opens a details popup with screenshots, an overview, what I built, the tech stack, and links to the live site and source code. Built with **React 19, TypeScript, Vite and Tailwind CSS v4**. Content is managed through a **local-only admin panel**, and every update deploys automatically.
 
@@ -48,7 +64,11 @@ public/
 
 ## Run locally
 
+Requires Node.js 20.19+ (or 22.12+).
+
 ```bash
+git clone https://github.com/Software-Cookie/Portfolio.git
+cd Portfolio
 npm install
 npm run dev       # site at http://localhost:5173
 npm run build     # type-check + production build into dist/
@@ -61,3 +81,10 @@ Run `npm run cms` and edit everything in the browser at `http://127.0.0.1:4321`,
 ## License
 
 Code © Sivaprasad Pearlapaati. Portrait visuals created with Google Flow; please don't reuse them.
+
+
+<div align="center">
+<br>
+<img src=".github/assets/footer.svg" width="100%" alt="">
+<sub>Built by <a href="https://github.com/Software-Cookie">Sivaprasad Pearlapaati</a> · <a href="https://sivaprasad.live">sivaprasad.live</a></sub>
+</div>
