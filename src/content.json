@@ -178,6 +178,367 @@
       "gallery": [],
       "repo": "https://github.com/Software-Cookie/SearchForge",
       "live": "https://searchforge.onrender.com"
+    },
+    {
+      "name": "LedgerFlow",
+      "category": "Event-driven payments platform",
+      "status": "Completed",
+      "period": "Oct 2026 – Nov 2026",
+      "role": "Solo — design, build and deploy",
+      "summary": "A microservices payments platform that never loses events, never charges twice and keeps its double-entry ledger balanced while services are killed.",
+      "overview": "LedgerFlow is an event-driven payments platform built to prove three hard guarantees: it never loses events, never charges a customer twice, and keeps its double-entry ledger balanced even while its services are being killed.\n\nSeven Spring Boot microservices talk over Redpanda (Kafka API): an API gateway, a saga-orchestrating order service, inventory, payments, an append-only ledger, a CQRS read model and notifications. A React console shows orders, the shop and the live ledger, and the whole system deploys to k3s on an Oracle Cloud Always Free VM.",
+      "points": [
+        "Designed 7 microservices with the transactional outbox, idempotent inbox consumers and persisted saga state machines with timeouts and compensation.",
+        "Proved correctness with a chaos suite: 200 orders with declined, lost and duplicated provider replies plus kill -9 of services end with 0 double charges and 0 reconciliation discrepancies.",
+        "Handled contention with optimistic locking: 1,000 concurrent orders for 100 units reserve exactly 100; saga latency p50 is 273 ms.",
+        "Added OpenTelemetry tracing (Jaeger), Prometheus alerts and a Grafana dashboard, and shipped arm64 images to k3s with Traefik and cert-manager via GitHub Actions."
+      ],
+      "tech": [
+        "Java 21",
+        "Spring Boot",
+        "Kafka (Redpanda)",
+        "PostgreSQL",
+        "React",
+        "Kubernetes (k3s)",
+        "OpenTelemetry",
+        "Grafana"
+      ],
+      "image": "/projects/ledgerflow.webp",
+      "gallery": [
+        "/projects/ledgerflow-shop.webp",
+        "/projects/ledgerflow-ledger.webp"
+      ],
+      "repo": "https://github.com/Software-Cookie/ledgerflow"
+    },
+    {
+      "name": "VeloKV",
+      "category": "Distributed key-value database",
+      "status": "Completed",
+      "period": "Oct 2026",
+      "role": "Solo — design and build",
+      "summary": "A strongly consistent, sharded key-value database written from scratch in Java 21: LSM-tree storage, Raft consensus and consistent hashing.",
+      "overview": "VeloKV stores keys and values across a cluster of servers, keeps every acknowledged write and keeps answering when a server crashes. It can be used from a CLI, the included Java client, or any language over gRPC.\n\nEverything important is hand-written: the LSM-tree storage engine, the Raft consensus algorithm, the consistent-hashing sharding layer and a linearizability checker used to test correctness. It supports PUT, GET, DELETE, SCAN and compare-and-set, with linearizable reads and exactly-once client retries.",
+      "points": [
+        "Implemented an LSM-tree engine, Raft consensus and consistent-hashing shards, each shard with its own leader and a smart client that follows redirects after failover.",
+        "Benchmarked 219,005 single-node writes/s, 1.47 M reads/s on 4 threads and 14.6 ms p99 write latency on a 3-node cluster.",
+        "Verified safety with a linearizability checker: zero lost acknowledged writes across 200 randomized fault-injection runs; leader failover in 325–726 ms.",
+        "Shipped a live web dashboard, Prometheus metrics, a Grafana dashboard and a one-command Docker Compose cluster."
+      ],
+      "tech": [
+        "Java 21",
+        "Raft",
+        "LSM-tree",
+        "gRPC",
+        "Docker",
+        "Prometheus",
+        "Grafana"
+      ],
+      "image": "/projects/velokv.webp",
+      "gallery": [
+        "/projects/velokv-grafana.webp"
+      ],
+      "repo": "https://github.com/Software-Cookie/VeloKV"
+    },
+    {
+      "name": "OpenMesh Gateway",
+      "category": "Multi-tenant API gateway",
+      "status": "Completed",
+      "period": "Sep 2026 – Nov 2026",
+      "role": "Solo — design, build and deploy",
+      "summary": "A cloud-native API gateway and traffic control plane: zero-trust auth, per-tenant rate limits, circuit breakers and usage metering.",
+      "overview": "OpenMesh Gateway sits in front of microservices and does the job of AWS API Gateway, Kong or an Envoy control plane: it authenticates every request, enforces per-tenant rate limits, protects downstream services and meters usage for billing.\n\nIt is built on Spring Cloud Gateway, Netty and Redis, with a React + TypeScript admin console offering live traffic charts, a route editor, API-key management, an API explorer and one-click demos.",
+      "points": [
+        "Built zero-trust security: RS256 JWT validation via pinned keys or any OIDC JWKS endpoint, identity-header stripping and HMAC-SHA256 signing of the verified identity.",
+        "Implemented a distributed token-bucket rate limiter as a Redis Lua script shared across all gateway instances, tied to FREE, PRO and ENTERPRISE plans.",
+        "Made routes editable at runtime with instant reload on every instance via Redis Pub/Sub, with SSRF-safe target validation and Resilience4j circuit breakers.",
+        "Delivered 72 tests, Kubernetes manifests, Prometheus/Grafana observability and CI with Trivy image scanning."
+      ],
+      "tech": [
+        "Java 21",
+        "Spring Cloud Gateway",
+        "Redis",
+        "React",
+        "TypeScript",
+        "Resilience4j",
+        "Kubernetes"
+      ],
+      "image": "/projects/openmesh.webp",
+      "gallery": [
+        "/projects/openmesh-traffic.webp",
+        "/projects/openmesh-routes.webp"
+      ],
+      "repo": "https://github.com/Software-Cookie/OpenMesh-Gateway"
+    },
+    {
+      "name": "CodeMentor AI",
+      "category": "Agentic RAG for codebases",
+      "status": "Completed",
+      "period": "Oct 2026",
+      "role": "Solo — design and build",
+      "summary": "Ask questions about any codebase and get grounded answers with verified file-and-line citations, plus a tool-using investigation agent.",
+      "overview": "CodeMentor AI indexes a public GitHub repository at a pinned commit, or uploaded PDF, DOCX and Markdown files, and answers questions about it with verified [file:Lstart-Lend] citations. Answers stream over SSE, and when nothing relevant is found it says \"I don't know\" instead of guessing.\n\nIt is built with Java 21, Spring Boot and Spring AI, with a React + TypeScript front end, and is designed to run entirely on free tiers.",
+      "points": [
+        "Built hybrid retrieval (pgvector + BM25 + Reciprocal Rank Fusion + optional cross-encoder re-ranker) with AST-aware Java chunking, reaching Recall@10 of 0.90 on a 50-question golden set.",
+        "Added a tool-using investigation agent (search code, read files, grep symbols, read git logs), also exposed as an MCP server for Claude Code and Gemini CLI.",
+        "Shipped a Gemini → Groq → Ollama model router with fallback and a Redis semantic cache serving repeated answers in 57 ms.",
+        "Hardened it with prompt-injection and PII guardrails, JWT auth, Redis rate limiting, 86 tests and a CI-enforced evaluation gate."
+      ],
+      "tech": [
+        "Java 21",
+        "Spring AI",
+        "pgvector",
+        "Redis",
+        "React",
+        "TypeScript",
+        "MCP"
+      ],
+      "image": "/projects/codementor.webp",
+      "gallery": [
+        "/projects/codementor-repos.webp"
+      ],
+      "repo": "https://github.com/Software-Cookie/CodeMentor-AI"
+    },
+    {
+      "name": "Infinity AI",
+      "category": "AI-agent company simulation",
+      "status": "Ongoing",
+      "period": "Nov 2026 – Present",
+      "role": "Solo — design and build",
+      "summary": "A software company whose employees are all AI agents, living in a realistic 3D campus with physics — at zero running cost.",
+      "overview": "Infinity AI is a software company run entirely by AI agents. They plan, build, test, meet, disagree, apologise and ship from a 3D campus you can walk into, and they decide what to do next themselves. Outside office hours visitors watch a replay of the day.\n\nThe company itself is a deterministic TypeScript engine (people, manners, conduct, projects, hiring and a ledger) running in a Cloudflare Worker and Durable Object, with a Three.js website and campus on top.",
+      "points": [
+        "Wrote a deterministic simulation engine in pure TypeScript covering people, etiquette, conduct, projects, hiring and money, backed by 55 engine tests.",
+        "Built a live 3D campus with physics, animated characters and a replay mode for outside office hours.",
+        "Runs on Cloudflare Workers and Durable Objects with zero running cost.",
+        "Automated release checks: type checks, 31 API checks, 14 page checks, 12 browser journeys, 15 physics checks and a one-command go-live."
+      ],
+      "tech": [
+        "TypeScript",
+        "Three.js",
+        "Cloudflare Workers",
+        "Durable Objects",
+        "Vite",
+        "Vitest",
+        "Playwright"
+      ],
+      "image": "/projects/infinity-ai.webp",
+      "gallery": [],
+      "repo": "https://github.com/Software-Cookie/Infinity-AI"
+    },
+    {
+      "name": "MAX",
+      "category": "Private voice AI assistant",
+      "status": "Completed",
+      "period": "Jul 2026 – Nov 2026",
+      "role": "Solo — design and build",
+      "summary": "A private, voice-first AI assistant that runs on your own laptop with free open-source models, reachable from phone and iPad over Tailscale.",
+      "overview": "MAX is a personal AI assistant that runs on your own laptop. Your phone and iPad connect to it securely over a private Tailscale network, and nothing leaves the laptop unless you switch to ONLINE mode — MAX announces out loud whenever a request goes online.\n\nIt listens for \"Hey Max\", understands speech with Whisper, answers with natural Kokoro text-to-speech, remembers past chats and facts, controls the laptop, and generates images locally.",
+      "points": [
+        "Built a Python FastAPI agent loop on Qwen3 via Ollama with long-term memory (SQLite + embeddings).",
+        "Added a full voice pipeline: wake word, voice activity detection, Whisper speech-to-text and Kokoro text-to-speech, with interruptions and follow-ups.",
+        "Gave MAX laptop control (apps, windows, volume, media, files, screenshots, typing, scripts) with spoken confirmation for risky actions and a full audit log.",
+        "Shipped local image generation through ComfyUI with free cloud fallbacks, and one installable PWA for laptop, Android and iPad."
+      ],
+      "tech": [
+        "Python",
+        "FastAPI",
+        "Ollama",
+        "Whisper",
+        "SQLite",
+        "ComfyUI",
+        "PWA",
+        "Tailscale"
+      ],
+      "image": "/projects/max.webp",
+      "gallery": [],
+      "repo": "https://github.com/Software-Cookie/MAX-AI-Assistant"
+    },
+    {
+      "name": "TournamentHub",
+      "category": "Multi-sport tournament marketplace",
+      "status": "Completed",
+      "period": "Nov 2026",
+      "role": "Solo — design, build and deploy",
+      "summary": "Discover, register and compete: tournament discovery, team registration, Razorpay payments, QR tickets, brackets and live match control.",
+      "overview": "TournamentHub is a multi-sport tournament marketplace. Players discover tournaments and register as singles, doubles or squads, pay with Razorpay and receive digital QR tickets. Organisers get a console for fixtures, brackets and live match control, and the platform has its own admin console.\n\nIt is built with Next.js (App Router and server actions), PostgreSQL with Prisma and Auth.js.",
+      "points": [
+        "Built registration for singles, doubles and squads with Razorpay checkout, webhooks and automatic reconciliation of payments whose callback was missed.",
+        "Generated digital QR tickets as PDFs and built a fixture and bracket engine with live match control.",
+        "Added an organiser console and a platform admin console, with unit-tested pricing for hosting fees, platform charges and GST.",
+        "Automated background jobs (hold expiry, reminders, email retries) with Vercel Cron and GitHub Actions; emails via Resend, uploads via Cloudinary."
+      ],
+      "tech": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "Prisma",
+        "Auth.js",
+        "Razorpay",
+        "Tailwind CSS"
+      ],
+      "image": "/projects/tournamenthub.webp",
+      "gallery": [],
+      "repo": "https://github.com/Software-Cookie/TournamentHub"
+    },
+    {
+      "name": "DreamJob",
+      "category": "Résumé-based job matching",
+      "status": "Completed",
+      "period": "Nov 2026",
+      "role": "Solo — design, build and deploy",
+      "summary": "Upload a résumé and get recently posted jobs ranked by how well they fit you, plus an autofill extension for applications.",
+      "overview": "DreamJob reads your résumé — skills, job titles and years of experience — and ranks recently posted jobs by fit. Each result shows a match score, the full description, a plain-language experience verdict, the skills you match and the ones you are missing.\n\nA companion Chrome and Edge extension fills application forms on Workday, Greenhouse, Lever and more from your saved profile. No sign-up, no paid APIs, and résumés are never stored.",
+      "points": [
+        "Built a background index of the last month's jobs from about 186 company career sites and 7 job boards, using only sources that report real posting dates.",
+        "Designed a 0–100 match score from skills (36%), title (30%), TF-IDF text similarity (14%) and experience fit (20%).",
+        "Extracted profiles with a vocabulary of about 300 skills and 270 job titles in 20 role families, reading experience from work-history date ranges.",
+        "Shipped an autofill browser extension and optional Razorpay-powered Pro plan."
+      ],
+      "tech": [
+        "Python",
+        "FastAPI",
+        "JavaScript",
+        "Chrome Extension",
+        "Docker",
+        "Razorpay"
+      ],
+      "image": "/projects/dreamjob.webp",
+      "gallery": [
+        "/projects/dreamjob-results.webp"
+      ],
+      "repo": "https://github.com/Software-Cookie/DreamJob"
+    },
+    {
+      "name": "ResuMail",
+      "category": "Recruiter outreach SaaS",
+      "status": "Completed",
+      "period": "Nov 2026",
+      "role": "Solo — design, build and deploy",
+      "summary": "Turns your résumé into a polished introduction and emails it, résumé attached, to every recruiter on your list — from your own Gmail.",
+      "overview": "ResuMail reads a résumé, writes a polished introduction from it with rule-based analysis (no AI), and sends one personal email per recruiter, with the résumé attached, from the user's own Gmail.\n\nIt is a live product with accounts, paid plans, UPI and Razorpay payments, coupons and an admin panel, deployed on Vercel with Neon Postgres.",
+      "points": [
+        "Built offline résumé analysis that detects contacts, 240+ skills, experience and education, and scores the candidate against 29 role profiles.",
+        "Enforced plan quotas and send gaps atomically on the server, with auto-retry, pause/resume and CSV reports.",
+        "Added accounts (scrypt, 30-day sessions, lockouts, reset codes), UPI and Razorpay checkout with fee and GST breakdown, and hashed coupons.",
+        "Hardened security with parameterised SQL, CSRF and SSRF protection, a strict CSP and automatic IP blocks; covered by 17 API tests and a 300-user load test."
+      ],
+      "tech": [
+        "Node.js",
+        "PostgreSQL (Neon)",
+        "Nodemailer",
+        "Razorpay",
+        "Vercel",
+        "JavaScript"
+      ],
+      "image": "/projects/resumail.webp",
+      "gallery": [],
+      "repo": "https://github.com/Software-Cookie/ResuMail",
+      "live": "https://resumail.site"
+    },
+    {
+      "name": "Fillio",
+      "category": "Chrome extension",
+      "status": "Completed",
+      "period": "Nov 2026",
+      "role": "Solo — design and build",
+      "summary": "Fills job applications with one keyboard shortcut and tracks every job you apply to — no account, no server, nothing leaves the browser.",
+      "overview": "Fillio gives each personal detail its own shortcut and can complete an entire application at once with Smart Fill, including Yes/No screening questions and dropdowns, even inside iframes on applicant systems such as Greenhouse, Lever, Workday, Ashby and iCIMS.\n\nEverything stays in the browser: no network requests, no analytics, and password fields are never touched.",
+      "points": [
+        "Built Smart Fill for text fields, screening questions and dropdowns across frames, with one-click Undo for every field it changed.",
+        "Made it work wherever you type: React, Angular and Vue forms, shadow DOM and rich-text editors.",
+        "Added cover letters with {company} and {role} placeholders read from the job page.",
+        "Built an application tracker with statuses, daily goals, streaks, follow-up reminders, a 14-day chart and CSV export."
+      ],
+      "tech": [
+        "JavaScript",
+        "Chrome Extensions (MV3)",
+        "Shadow DOM",
+        "Playwright"
+      ],
+      "image": "/projects/fillio.webp",
+      "gallery": [
+        "/projects/fillio-tracker.webp",
+        "/projects/fillio-popup.webp"
+      ],
+      "repo": "https://github.com/Software-Cookie/fillio"
+    },
+    {
+      "name": "AutoPost",
+      "category": "Social media automation",
+      "status": "Completed",
+      "period": "Nov 2026",
+      "role": "Solo — design and build",
+      "summary": "Post once, publish everywhere: one upload goes to YouTube, Instagram and a Facebook Page at the same time through their official APIs.",
+      "overview": "AutoPost runs on your own PC. You drop in a video or photo, write a caption and click Publish, and it posts to YouTube, Instagram and a Facebook Page at once — a video becomes a YouTube upload, an Instagram Reel and a Facebook video.\n\nIt only offers the platforms that can take what you attached, and posts can be scheduled.",
+      "points": [
+        "Integrated the YouTube Data API and Meta Graph API (Facebook Pages and Instagram publishing) with OAuth sign-in.",
+        "Matched each attachment to what every platform accepts: video, Reel, photo or text-only post.",
+        "Added scheduled posting with a background worker and a post history stored in SQLite.",
+        "Made setup one double-click on Windows, with a step-by-step guide for the developer apps."
+      ],
+      "tech": [
+        "Python",
+        "YouTube Data API",
+        "Meta Graph API",
+        "SQLite",
+        "JavaScript"
+      ],
+      "image": "/projects/autopost.webp",
+      "gallery": [],
+      "repo": "https://github.com/Software-Cookie/AutoPost"
+    },
+    {
+      "name": "Ninth Bar Cafe",
+      "category": "3D marketing website",
+      "status": "Completed",
+      "period": "Nov 2026",
+      "role": "Solo — design, build and deploy",
+      "summary": "An immersive, scroll-driven 3D website for a specialty coffee cafe that tells the story of a cup of coffee as you scroll.",
+      "overview": "Ninth Bar is a scroll-driven marketing website for a specialty coffee cafe. As visitors scroll, a camera travels through a small 3D world of custom-modelled vessels and products, narrating the journey of a cup of coffee in chapters such as \"It starts with one bean\" and \"Nine bars of pressure\".\n\nAll business details live in one config file, so the site can be rebranded for a real cafe by editing a single file.",
+      "points": [
+        "Built the 3D story with Three.js through React Three Fiber, animated with GSAP and Framer Motion and smoothed with Lenis.",
+        "Adapted the 3D scene to weaker phones and tablets with a device-detection hook so scrolling stays smooth.",
+        "Made the menu data-driven with locale-formatted prices, and managed overlays and order-ahead state with Zustand."
+      ],
+      "tech": [
+        "Next.js",
+        "React",
+        "Three.js",
+        "React Three Fiber",
+        "GSAP",
+        "Tailwind CSS"
+      ],
+      "image": "/projects/ninthbar.webp",
+      "gallery": [],
+      "repo": "https://github.com/Software-Cookie/NinthBar-Cafe",
+      "live": "https://ninth-bar-cafe.vercel.app"
+    },
+    {
+      "name": "Clinic Website",
+      "category": "Multi-vertical business website",
+      "status": "Completed",
+      "period": "Nov 2026",
+      "role": "Solo — design and build",
+      "summary": "A premium website template that switches between dental, cosmetic, physiotherapy, law and accounting practices with one setting, with real online booking.",
+      "overview": "Clinic Website is a premium website template for professional service businesses. A single environment variable switches the whole site between five business types — dental clinic, cosmetic clinic, physiotherapy, law firm and accounting practice — each with its own services, copy and schema.org type.\n\nIt includes real backend features: online booking through the Cal.com API and a contact form that sends leads to any webhook (Zapier, Make or a CRM).",
+      "points": [
+        "Built a lazily loaded 3D hero (React Three Fiber and Drei) with GSAP, Framer Motion and magnetic-link polish.",
+        "Added online booking that reads available slots and creates appointments through the Cal.com API.",
+        "Generated a detail page for every service and team member, plus a sitemap, robots.txt and structured metadata.",
+        "Kept all business details in one config file and hid empty fields instead of faking them."
+      ],
+      "tech": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Three.js",
+        "Cal.com API",
+        "Tailwind CSS"
+      ],
+      "image": "/projects/clinic.webp",
+      "gallery": [],
+      "repo": "https://github.com/Software-Cookie/Clinic-Website"
     }
   ],
   "experience": [
