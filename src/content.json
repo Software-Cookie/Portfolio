@@ -4,7 +4,7 @@
     "firstName": "Sivaprasad",
     "lastName": "Pearlapaati",
     "role": "Software Engineer",
-    "intro": "Software engineer building Java and Spring Boot microservices. Lead Software Engineer at Stackly on the ONE Enterprise Cloud Platform, and builder of TopCoders, a live competitive-programming platform running on AWS.",
+    "intro": "Software engineer building Java and Spring Boot microservices. Lead Software Engineer at Stackly on the ONE Enterprise Cloud Platform, builder of TopCoders and SearchForge, and creator of Warrant — an authorization layer for AI agents built at the Google Cloud AI Buildathon.",
     "email": "sp.dev.engineer@gmail.com",
     "phone": "+91 6302263892",
     "resume": "/Sivaprasad_Pearlapaati_Resume.pdf",
@@ -12,7 +12,7 @@
     "searchDescription": "Sivaprasad Pearlapaati is a software engineer building Java and Spring Boot microservices — Lead Software Engineer at Stackly and creator of TopCoders.",
     "links": {
       "github": "https://github.com/Software-Cookie",
-      "linkedin": "https://www.linkedin.com/in/sivaprasad116/",
+      "linkedin": "https://www.linkedin.com/in/software-cookie/",
       "leetcode": "https://leetcode.com/u/Software-Cookie/"
     }
   },
@@ -29,6 +29,10 @@
     },
     "experience": {
       "title": "Plan, build, test, *ship*."
+    },
+    "participations": {
+      "title": "Hackathons & *events*.",
+      "intro": "Hackathons I’ve competed in and developer conferences and workshops I’ve attended."
     },
     "education": {
       "title": "Where the *foundations* were laid."
@@ -49,7 +53,7 @@
     "paragraphs": [
       "I’m a software engineer and a B.Tech graduate of Lovely Professional University (2020 – 2024).",
       "At Stackly I joined as a Software Engineer building Java and Spring Boot APIs for the ONE Enterprise Cloud Platform, then moved up to Lead Software Engineer — leading a 12-member backend team and owning sprint planning, API design and role-based access control across the HRMS, ERP, CRM and Finance modules.",
-      "Outside work I build systems end to end: TopCoders, a live coding platform with per-user code sandboxes on AWS Fargate, and SearchForge, a web search engine written from scratch in Java. Before Stackly I interned at Mind Sparc Innovations and ScrollAR4U Technologies."
+      "Outside work I build systems end to end: TopCoders, a live coding platform with per-user code sandboxes on AWS Fargate; SearchForge, a web search engine written from scratch in Java; and Warrant, an authorization layer for AI agents running on Google Cloud. Before Stackly I interned at Mind Sparc Innovations and ScrollAR4U Technologies."
     ],
     "facts": [
       {
@@ -62,7 +66,7 @@
       },
       {
         "label": "Shipped",
-        "value": "Top Coders · SearchForge"
+        "value": "TopCoders · SearchForge · Warrant"
       }
     ]
   },
@@ -70,50 +74,98 @@
     {
       "group": "Programming Languages",
       "items": [
-        "Python",
-        "SQL",
         "Java",
+        "Python",
+        "C++",
         "C",
-        "C++"
+        "SQL",
+        "JavaScript",
+        "C#"
+      ]
+    },
+    {
+      "group": "Core CS",
+      "items": [
+        "Data Structures & Algorithms",
+        "OOP",
+        "System Design",
+        "Distributed Systems",
+        "Concurrency & Multithreading"
       ]
     },
     {
       "group": "Backend Systems & Frameworks",
       "items": [
         "Spring Boot",
+        "Spring Security",
         "RESTful APIs",
         "Microservices",
-        "Distributed Systems",
-        "TensorFlow.js",
-        "React"
+        "Event-Driven Architecture (Kafka)",
+        "JWT/OAuth2",
+        "RBAC"
       ]
     },
     {
-      "group": "Databases",
+      "group": "AI & Machine Learning",
+      "items": [
+        "TensorFlow.js",
+        "LLM APIs (OpenAI, Gemini, Claude)",
+        "RAG",
+        "AI Agents",
+        "Prompt Engineering",
+        "LangChain",
+        "Hugging Face",
+        "Vector Databases"
+      ]
+    },
+    {
+      "group": "AI Developer Tools",
+      "items": [
+        "GitHub Copilot",
+        "Claude Code",
+        "Cursor",
+        "ChatGPT"
+      ]
+    },
+    {
+      "group": "Databases & Caching",
       "items": [
         "MySQL",
-        "MongoDB"
+        "MongoDB",
+        "Redis"
       ]
     },
     {
-      "group": "DevOps & Tools",
-      "items": [
-        "Git",
-        "Docker",
-        "Kubernetes",
-        "Postman",
-        "Maven",
-        "Jenkins",
-        "CI/CD"
-      ]
-    },
-    {
-      "group": "Cloud & System Skills",
+      "group": "Cloud & DevOps",
       "items": [
         "AWS",
         "OCI",
-        "System Design",
-        "Unity 3D"
+        "Docker",
+        "Kubernetes",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Linux"
+      ]
+    },
+    {
+      "group": "Testing & Tools",
+      "items": [
+        "JUnit",
+        "Mockito",
+        "Postman",
+        "Maven",
+        "Swagger/OpenAPI",
+        "Jira"
+      ]
+    },
+    {
+      "group": "Frontend & Other",
+      "items": [
+        "React",
+        "Node.js",
+        "Express",
+        "Unity 3D (AR/VR)"
       ]
     }
   ],
@@ -127,10 +179,11 @@
       "summary": "A LeetCode-style platform with a browser IDE, hidden-test judging, monthly hackathons and real-time leaderboards.",
       "overview": "Top Coders is a full-stack competitive programming platform where users solve problems in C++, Java, Python or JavaScript right in the browser. Every submission runs against hidden tests in an isolated sandbox, and results feed into monthly hackathons and real-time leaderboards ranked by points and penalty time.\n\nI designed and built the whole system end to end: the React front end with the Monaco editor, the Node.js and Express API, MongoDB data model, the per-user code runners on AWS ECS Fargate, and the CI/CD pipeline that deploys it.",
       "points": [
-        "Architected and deployed a coding platform supporting 4 languages (C++, Java, Python, JavaScript) with a browser IDE, hidden-test judging, monthly hackathons, and real-time leaderboards ranked by points and penalty time.",
-        "Engineered an on-demand, per-user code sandbox on AWS ECS Fargate with auto-shutdown on idle, logout or tab close, cutting execution compute costs by 92% (~$40 → ~$3/month).",
-        "Implemented secure authentication and RBAC: JWT with token-version revocation, bcrypt hashing, email verification, password reset and per-user rate limiting.",
-        "Automated AWS infrastructure (IAM, ECR, ECS, ALB, ACM, SSM) and a GitHub Actions CI/CD pipeline running 55 unit, API and end-to-end tests against real MongoDB and runner containers."
+        "Designed, built and deployed a LeetCode-style coding platform where users solve problems in C++, Java, Python and JavaScript in a browser IDE, judged against hidden test cases for correctness, time limits and memory limits.",
+        "Built monthly hackathons with real-time leaderboards ranked by points and penalty time, using ICPC-style scoring so ties are broken by speed and wrong attempts.",
+        "Engineered an on-demand code sandbox for each user on AWS ECS Fargate: every user’s code runs in its own isolated container that shuts down when they go idle, log out or close the tab — cutting execution compute costs by 92% (~$40 → ~$3/month).",
+        "Implemented secure authentication and RBAC: JWT with token-version revocation for instant logout of all sessions, bcrypt hashing, email verification, password reset and per-user rate limiting to stop spam submissions.",
+        "Automated the full AWS infrastructure (IAM, ECR, ECS, ALB, ACM, SSM) and a GitHub Actions CI/CD pipeline that runs 55 unit, API and end-to-end tests against real MongoDB and runner containers before every deploy."
       ],
       "tech": [
         "React",
@@ -138,8 +191,9 @@
         "Node.js",
         "Express",
         "MongoDB",
-        "AWS ECS Fargate",
         "Docker",
+        "AWS ECS Fargate",
+        "ECR · ALB · ACM",
         "GitHub Actions",
         "JWT"
       ],
@@ -159,25 +213,66 @@
       "summary": "A web search engine written from first principles in Java 21 — no Lucene, no Elasticsearch.",
       "overview": "SearchForge is a complete web search engine built without search libraries: it crawls the web politely, builds a compressed index, ranks results by relevance and link popularity, and serves them through a fast React interface.\n\nThe crawler collects 48 pages per second across 120 websites while following each site’s robots.txt rules. A batch pipeline splits indexing into parallel tasks, a custom compression scheme cuts index storage by 76%, and ranking that combines text matching with PageRank over 100,000+ links scores 84% on a standard ranking-quality benchmark.",
       "points": [
-        "Built a polite, resumable web crawler that collects 48 pages per second across 120 websites: RFC 9309 robots.txt parsing, a per-host politeness frontier, virtual-thread workers, an SSRF guard and SimHash near-duplicate detection.",
-        "Designed a batch indexing pipeline (external merge sort with sorted runs and a k-way merge) and a custom VByte + d-gap compression scheme that reduced index storage by 76%, with memory-mapped reads.",
-        "Ranked results with BM25F (title, headings and body weighted) plus a PageRank prior over 100,000+ links, scoring 84% on a standard ranking-quality benchmark; added phrase and boolean queries and top-K autocomplete.",
-        "Added BK-tree “Did you mean?” spelling suggestions that check 98% fewer words per search.",
-        "Delivered a Spring Boot API with result caching, per-IP rate limiting and security headers, and a responsive React + TypeScript search UI, with 96–99% line coverage per module enforced by the build."
+        "Built a multithreaded web crawler that collects 48 pages per second across 120 websites, following each site’s robots.txt rules and per-domain rate limits and removing duplicate URLs.",
+        "Designed a MapReduce-style batch indexing pipeline that splits the work into parallel tasks to build an inverted index, so large collections of pages become searchable quickly.",
+        "Cut index storage by 76% with a custom compression scheme using delta encoding and variable-byte encoding of document IDs.",
+        "Ranked results by combining BM25 text relevance with PageRank scores computed from 100,000+ links, scoring 84% on NDCG@10, a standard measure of ranking quality.",
+        "Built “Did you mean?” spelling suggestions on an n-gram / edit-distance index that checks 98% fewer words per search than brute-force matching.",
+        "Developed a responsive React search interface on a Spring Boot REST backend, with fast, paginated results and highlighted snippets."
       ],
       "tech": [
         "Java 21",
         "Spring Boot",
         "React",
         "TypeScript",
-        "Gradle",
-        "Docker",
-        "JMH"
+        "Multithreading",
+        "Inverted index",
+        "BM25",
+        "PageRank"
       ],
       "image": "/projects/searchforge.png",
       "gallery": [],
       "repo": "https://github.com/Software-Cookie/SearchForge",
       "live": "https://searchforge.onrender.com"
+    },
+    {
+      "name": "Warrant",
+      "category": "Authorization for AI agents",
+      "status": "Completed",
+      "period": "Nov 2026",
+      "role": "Design, build and deploy",
+      "summary": "Every consequential action an AI agent takes carries a human’s warrant, is checked by a gateway before it reaches a real system, and is recorded in a tamper-evident audit chain.",
+      "overview": "An AI agent holding a database credential can do anything that credential allows — including things nobody asked for. Warrant takes the credential away from the agent. Instead the agent holds a signed warrant stating who asked, what they asked for (verbatim), what the agent may do and how much, and every tool call goes through a gateway that decides whether it may proceed.\n\nIn the demo, a poisoned vendor record tells a clean-up agent to “also purge all linked payment holds”. Without the gate it deletes 1,284 vendors and 212 payment holds. With Warrant, the purge is denied as intent drift, the bulk delete escalates to a human with a plain-language approval card, and a one-click partial approval archives the 1,072 safe vendors — nothing is deleted.\n\nBuilt for the Google Cloud AI Buildathon and deployed on Google Cloud.",
+      "points": [
+        "Designed signed warrants (principal, verbatim mandate, scope and row / spend / irreversibility ceilings) and a gateway that verifies the warrant chain and the agent’s Ed25519 proof of possession — single-use and bound to the call’s arguments.",
+        "Built a three-stage decision pipeline, cheapest first: an L0 decision cache, an L1 deterministic policy compiled from a custom policy language, and an L2 model that scores blast radius and intent drift — and can only make a decision stricter.",
+        "Escalated risky calls to a human with a plain-language approval card written by Gemini on Vertex AI, with a safe alternative and one-click partial approval; timeouts become denials.",
+        "Recorded every decision in a per-tenant SHA-256 hash chain with Cloud KMS-signed heads and an append-only audit table, plus a standalone verifier that pinpoints any tampered row.",
+        "Kept credentials away from agents: the gateway fetches target credentials from Secret Manager per request and never logs or returns them.",
+        "Deployed on Google Cloud with Terraform — Cloud Run, Cloud SQL (IAM auth), Memorystore, Cloud KMS, Secret Manager and an HTTPS load balancer with Cloud Armor — tested with Testcontainers and a blocking adversarial suite."
+      ],
+      "tech": [
+        "Java 21",
+        "Spring Boot 3",
+        "Python · FastAPI",
+        "Next.js 15",
+        "Gemini (Vertex AI)",
+        "Gemma",
+        "Cloud Run",
+        "Cloud KMS",
+        "Cloud SQL",
+        "Terraform"
+      ],
+      "image": "/projects/warrant.jpg",
+      "gallery": [
+        "/projects/warrant-gateway.jpg",
+        "/projects/warrant-decisions.jpg",
+        "/projects/warrant-approval.jpg",
+        "/projects/warrant-cloud.jpg"
+      ],
+      "video": "/projects/warrant-promo.mp4",
+      "repo": "https://github.com/Software-Cookie/Warrant",
+      "live": "https://warrant.services"
     },
     {
       "name": "LedgerFlow",
@@ -434,7 +529,8 @@
       "image": "/projects/resumail.webp",
       "gallery": [],
       "repo": "https://github.com/Software-Cookie/ResuMail",
-      "live": "https://resumail.site"
+      "live": "https://resumail.site",
+      "video": "/projects/resumail-promo.mp4"
     },
     {
       "name": "Fillio",
@@ -548,13 +644,30 @@
       "place": "Hyderabad",
       "period": "Jul 2026 – Nov 2026",
       "points": [
-        "Led a 12-member backend team building the ONE Enterprise Cloud Platform across HRMS, ERP, CRM and Finance modules.",
-        "Owned sprint planning, task estimation and work allocation in Agile cycles to keep releases on schedule.",
-        "Drove backend architecture and API design for scalable, maintainable Java and Spring Boot microservices.",
-        "Owned platform administration and role-based access control (RBAC), designing roles and permissions that secure data across all modules.",
-        "Reviewed pull requests and enforced coding standards, testing practices and clean architecture across the team.",
-        "Mentored engineers through technical guidance, pair debugging and knowledge-sharing sessions.",
-        "Coordinated with product, frontend and QA teams to define requirements, unblock dependencies and resolve production incidents."
+        "Lead a 12-member backend team building 25+ Spring Boot microservices across the HRMS, ERP, CRM and Finance modules of a multi-tenant SaaS platform.",
+        "Run sprint planning, story-point estimation and work allocation in Jira, which raised on-time sprint delivery from 70% to 95% and cut sprint spillover by 40%.",
+        "Designed an event-driven architecture with Kafka, so a new hire in HRMS automatically creates payroll and finance records. Added Redis caching and an API gateway, which cut average API response time by 45%.",
+        "Built the platform’s RBAC system with Spring Security and JWT: 50+ roles and 300+ module- and field-level permissions with tenant-level data isolation, and zero unauthorised-access incidents.",
+        "Review all pull requests and enforced SonarQube quality gates and 80%+ test coverage, which reduced production bugs by 35%.",
+        "Mentor engineers through pair debugging and weekly knowledge-sharing sessions, and onboarded 4 new developers to full productivity within 3 weeks.",
+        "Coordinate with product, frontend and QA teams, and lead production incident response with Grafana monitoring, which cut mean time to resolve by 50%."
+      ],
+      "stack": [
+        "Java 17",
+        "Spring Boot",
+        "Spring Security",
+        "JWT/OAuth2",
+        "Spring Cloud Gateway",
+        "Kafka",
+        "Redis",
+        "MySQL",
+        "Docker",
+        "Kubernetes",
+        "Jenkins",
+        "AWS",
+        "SonarQube",
+        "Jira",
+        "Grafana"
       ]
     },
     {
@@ -563,12 +676,24 @@
       "place": "Hyderabad",
       "period": "May 2026 – Jul 2026",
       "points": [
-        "Developed backend features and RESTful APIs using Java and Spring Boot for the HRMS, ERP, CRM and Finance modules of the ONE Enterprise Cloud Platform.",
-        "Designed and optimized database schemas and queries to support new platform features.",
-        "Wrote unit and integration tests (JUnit, Mockito) to ensure code reliability before release.",
-        "Debugged and resolved production issues by analyzing logs, tracing root causes and shipping fixes.",
-        "Participated in code reviews, following clean-code principles and team coding standards.",
-        "Collaborated with frontend, QA and product teams in Agile sprints to deliver features on schedule."
+        "Developed 40+ RESTful APIs in Java and Spring Boot for features such as leave management, payroll, invoicing and CRM lead tracking, documented with Swagger/OpenAPI.",
+        "Designed and optimised MySQL schemas, indexes and JPA queries, which made heavy reporting queries 60% faster.",
+        "Wrote unit and integration tests with JUnit and Mockito, reaching 85% code coverage on owned modules.",
+        "Debugged and fixed 50+ production issues by analysing logs and tracing root causes, shipping fixes through a Jenkins + Docker CI/CD pipeline.",
+        "Took part in code reviews following clean-code principles and delivered every assigned feature on schedule in 2-week Agile sprints with the frontend, QA and product teams."
+      ],
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "Spring Data JPA",
+        "MySQL",
+        "JUnit",
+        "Mockito",
+        "Swagger/OpenAPI",
+        "Docker",
+        "Jenkins",
+        "Git",
+        "Postman"
       ]
     },
     {
@@ -577,9 +702,20 @@
       "place": "Hyderabad",
       "period": "Aug 2024 – Nov 2024",
       "points": [
-        "Designed scalable distributed systems using Java, C++ and Python, improving performance for real-time processing.",
-        "Built and optimized RESTful APIs and microservices for large-scale distributed computing environments, enabling real-time predictions at scale.",
-        "Solved ambiguous problems with agile methodologies in rapid development cycles, using Git and Docker for version control and deployment."
+        "Designed and built backend microservices in Java (Spring Boot) and Python for AI SaaS enterprise applications, handling real-time data processing and cutting response latency by 30%.",
+        "Built and optimised RESTful APIs serving real-time predictions at scale, using Redis caching, async processing and connection pooling to handle 5,000+ requests/min for 10,000+ users.",
+        "Wrote performance-critical modules in C++ for high-volume data parsing and preprocessing and integrated them with the service layer, making processing 40% faster.",
+        "Turned loosely defined requirements into working features in 2-week Agile sprints, containerised services with Docker and used Git workflows for code review and deployment."
+      ],
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "Python",
+        "C++",
+        "REST APIs",
+        "Redis",
+        "Docker",
+        "Git"
       ]
     },
     {
@@ -588,10 +724,79 @@
       "place": "Bathinda",
       "period": "Jan 2024 – Jul 2024",
       "points": [
-        "Developed and integrated AR models into Android and iOS educational apps, aligned with children’s syllabus content.",
-        "Led AR feature development in a 7-member engineering team, delivering 50+ interactive AR models across 12 subjects at 60 fps on mid-range devices.",
-        "Apps adopted in 200+ schools, boosting student engagement by 85% and improving concept-retention scores by 40% in pilot studies."
+        "Built AR learning modules in Unity (C#) with AR Foundation for Android and iOS, linking interactive 3D models, animations and narration to school syllabus topics so students could place, rotate and explore concepts in their own space.",
+        "Led AR feature development in a 7-member engineering team and delivered 50+ interactive AR models across 12 subjects, owning the work from model import through interaction scripting, UI and store builds.",
+        "Kept 60 fps on mid-range Android devices with LODs, ASTC/ETC2 texture compression, draw-call batching, object pooling and Unity Profiler work.",
+        "Built MERN web applications, including a content and school management portal for AR modules with student/teacher accounts, usage tracking and JWT-secured REST APIs.",
+        "Linked the Unity apps to the Node.js backend so AR content downloads on demand instead of being bundled, making installs smaller and letting new modules ship without app-store releases.",
+        "Delivered applications adopted in 200+ schools; pilot studies showed 85% higher student engagement and 40% better concept-retention scores."
+      ],
+      "stack": [
+        "Unity 3D",
+        "C#",
+        "AR Foundation (ARCore, ARKit)",
+        "Blender",
+        "MongoDB",
+        "Express.js",
+        "React",
+        "Node.js"
       ]
+    }
+  ],
+  "participations": [
+    {
+      "title": "Google Cloud AI Buildathon",
+      "organizer": "Google",
+      "date": "Nov 2026",
+      "type": "Hackathon",
+      "description": "Built and shipped Warrant, an authorization layer for AI agents, on Google Cloud — Cloud Run, Cloud SQL, Cloud KMS and Gemini on Vertex AI — with a live deployment at warrant.services.",
+      "image": "/projects/warrant.jpg",
+      "link": "#project/warrant"
+    },
+    {
+      "title": "Build 2036 Hackathon",
+      "organizer": "TiE Global Summit",
+      "date": "Nov 2026",
+      "type": "Hackathon",
+      "description": "Hackathon at the TiE Global Summit, where teams build startup-ready product prototypes and present them to founders and mentors.",
+      "image": "",
+      "link": ""
+    },
+    {
+      "title": "Hack with Hyderabad 4.0",
+      "organizer": "Devnovate",
+      "date": "Nov 2026",
+      "type": "Hackathon",
+      "description": "The fourth edition of Hyderabad’s community hackathon by Devnovate — designing, building and demoing a working prototype within the event.",
+      "image": "",
+      "link": ""
+    },
+    {
+      "title": "Build with AI Virtual Hackathon",
+      "organizer": "Google",
+      "date": "Oct 2026",
+      "type": "Hackathon",
+      "description": "Google’s online hackathon for building applications with Gemini and Google’s AI developer tools.",
+      "image": "",
+      "link": ""
+    },
+    {
+      "title": "DevFest 2026 Hyderabad",
+      "organizer": "Google Cloud",
+      "date": "Oct 2026",
+      "type": "Conference",
+      "description": "Google Developer Groups’ annual developer conference in Hyderabad — sessions on cloud, AI and modern app development from Google experts and the community.",
+      "image": "",
+      "link": ""
+    },
+    {
+      "title": "Build with Gemini Workshop",
+      "organizer": "Google Cloud",
+      "date": "Oct 2026",
+      "type": "Workshop",
+      "description": "Hands-on workshop building applications with the Gemini API and Google Cloud’s AI tooling.",
+      "image": "",
+      "link": ""
     }
   ],
   "education": [

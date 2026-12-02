@@ -8,7 +8,8 @@ A clean, light personal portfolio in white and light blue. Projects appear as a 
 
 ## Highlights
 
-- **Project gallery.** Cards show a browser-framed screenshot, status, summary, tech and direct "Live site" / "Source code" buttons. Search and status filters help when there are many projects. Each project has a shareable deep link (`#project/<name>`).
+- **Project gallery.** Cards show a browser-framed screenshot, status, summary, tech and direct "Live site" / "Source code" buttons. Search and status filters help when there are many projects. Each project has a shareable deep link (`#project/<name>`), and projects with a demo video (`video` in `content.json`, an mp4 in `public/projects/`) play it first in the details popup.
+- **Hackathons & events.** Hackathons, conferences and workshops with a date, organizer, short description and an image — an uploaded photo, or a designed cover when there is none.
 - **Calm video.** Each section has a short clip in a rounded frame. It loads only near the screen, plays only while visible, has its own pause button, and never autoplays under `prefers-reduced-motion`.
 - **Freelance enquiries in a popup.** The navbar's Freelance button (or `#freelance`) opens a validated form delivered by FormSubmit, with a spam honeypot and an email fallback.
 - **Accessible.** Native `<dialog>` modals (focus trap, Esc to close), skip link, keyboard-friendly menu, `aria-current` navigation, live regions.
@@ -38,7 +39,7 @@ src/
   main.tsx            ← app entry: Nav + sections + freelance popup
   index.css           ← theme tokens, buttons, cards, animations
   components/         ← Nav, Section, SceneMedia (video card), Modal, FreelanceModal, Icons
-  sections/           ← Hero, About, Skills, Projects, Experience, Education, Contact
+  sections/           ← Hero, About, Skills, Projects, Experience, Participations, Education, Contact
 public/
   media/              ← section videos (.mp4) + posters (.webp)
   projects/           ← project screenshots

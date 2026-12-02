@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Reveal, SectionHeading } from '../components/Reveal'
 import { Modal, ModalHeader } from '../components/Modal'
-import { ArrowLeft, ArrowRight, Check, ExternalLink, GitHub, Search } from '../components/Icons'
+import { ArrowLeft, ArrowRight, Check, ExternalLink, GitHub, Play, Search } from '../components/Icons'
 import { hostOf, projects, sections, slugOf, type Project } from '../content'
 
 const HASH = '#project/'
@@ -25,9 +25,37 @@ function StatusBadge({ p, className = '' }: { p: Project; className?: string }) 
 }
 
 /** A website "template" preview: a browser frame with the project's screenshot (or a clean placeholder). */
-function Preview({ p, src, className = '', eager = false }: { p: Project; src?: string; className?: string; eager?: boolean }) {
+function Preview({
+  p,
+  src,
+  video,
+  className = '',
+  eager = false,
+}: {
+  p: Project
+  src?: string
+  /** When set, plays this video (with controls) instead of showing a screenshot. */
+  video?: string
+  className?: string
+  eager?: boolean
+}) {
   const img = src ?? p.image
   const host = hostOf(p.live) || hostOf(p.repo)
+  if (video)
+    return (
+      <div className={`overflow-hidden rounded-xl bg-ink shadow-card ring-1 ring-line ${className}`}>
+        <video
+          key={video}
+          src={video}
+          poster={p.image}
+          controls
+          playsInline
+          preload="metadata"
+          className="block aspect-video w-full bg-black"
+          aria-label={`${p.name} demo video`}
+        />
+      </div>
+    )
   return (
     <div className={`overflow-hidden rounded-xl bg-white shadow-card ring-1 ring-line ${className}`}>
       <div className="flex h-7 items-center gap-1.5 border-b border-line bg-soft px-3">
@@ -98,6 +126,12 @@ function Card({ p, onOpen, i }: { p: Project; onOpen: () => void; i: number }) {
           <Preview p={p} className="rounded-b-none" />
         </div>
         <StatusBadge p={p} className="absolute top-[3.4rem] right-6 shadow-card sm:top-[3.65rem] sm:right-7" />
+        {p.video && (
+          <span className="absolute bottom-3 left-6 inline-flex items-center gap-1.5 rounded-full bg-ink/80 px-2.5 py-1 text-[0.7rem] font-semibold text-white shadow-card backdrop-blur sm:left-7">
+            <Play size={10} />
+            Video demo
+          </span>
+        )}
       </button>
 
       <div className="flex flex-1 flex-col px-2 pt-4 pb-2">
@@ -132,8 +166,11 @@ function Card({ p, onOpen, i }: { p: Project; onOpen: () => void; i: number }) {
 /* ---------- details popup ---------- */
 
 function ProjectDetails({ p, onPrev, onNext }: { p: Project; onPrev?: () => void; onNext?: () => void }) {
-  const shots = [p.image, ...(p.gallery ?? [])].filter((x): x is string => !!x)
+  const imgs = [p.image, ...(p.gallery ?? [])].filter((x): x is string => !!x)
+  // The demo video (if any) comes first, then the screenshots.
+  const media: { src: string; video?: boolean }[] = [...(p.video ? [{ src: p.video, video: true }] : []), ...imgs.map((src) => ({ src }))]
   const [shot, setShot] = useState(0)
+  const cur = media[shot]
 
   const facts = [
     ['Status', p.status === 'Ongoing' ? 'In development' : 'Completed'],
@@ -147,22 +184,31 @@ function ProjectDetails({ p, onPrev, onNext }: { p: Project; onPrev?: () => void
       <div className="grid gap-8 px-5 py-6 sm:px-8 sm:py-8 lg:grid-cols-5">
         <div className="lg:col-span-3">
           <div className="rounded-2xl bg-gradient-to-br from-tint to-soft p-3 sm:p-5">
-            <Preview p={p} src={shots[shot]} eager />
+            <Preview p={p} src={cur?.video ? undefined : cur?.src} video={cur?.video ? cur.src : undefined} eager />
           </div>
-          {shots.length > 1 && (
-            <div className="mt-3 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Screenshots">
-              {shots.map((s, k) => (
+          {media.length > 1 && (
+            <div className="mt-3 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Video and screenshots">
+              {media.map((m, k) => (
                 <button
-                  key={s}
+                  key={m.src}
                   type="button"
                   onClick={() => setShot(k)}
-                  aria-label={`Show screenshot ${k + 1}`}
+                  aria-label={m.video ? 'Play the demo video' : `Show screenshot ${k + (p.video ? 0 : 1)}`}
                   aria-pressed={k === shot}
-                  className={`h-16 w-24 shrink-0 cursor-pointer overflow-hidden rounded-lg ring-2 transition ${
+                  className={`relative h-16 w-24 shrink-0 cursor-pointer overflow-hidden rounded-lg bg-ink ring-2 transition ${
                     k === shot ? 'ring-brand' : 'ring-transparent opacity-70 hover:opacity-100'
                   }`}
                 >
-                  <img src={s} alt="" className="h-full w-full object-cover object-top" loading="lazy" />
+                  {(m.video ? p.image : m.src) && (
+                    <img src={m.video ? p.image : m.src} alt="" className="h-full w-full object-cover object-top" loading="lazy" />
+                  )}
+                  {m.video && (
+                    <span className="absolute inset-0 grid place-items-center bg-ink/35 text-white">
+                      <span className="grid h-7 w-7 place-items-center rounded-full bg-white/90 text-ink">
+                        <Play size={12} />
+                      </span>
+                    </span>
+                  )}
                 </button>
               ))}
             </div>

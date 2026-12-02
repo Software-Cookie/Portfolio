@@ -14,8 +14,31 @@ export type Project = {
   tech: string[]
   image?: string
   gallery?: string[]
+  /** Optional demo video (mp4), shown first in the details popup. */
+  video?: string
   repo?: string
   live?: string
+}
+
+export type Participation = {
+  title: string
+  organizer: string
+  date: string
+  type: string
+  description: string
+  /** Optional photo; without one a designed cover is drawn. */
+  image?: string
+  /** Optional link, e.g. "#project/warrant" or an event page. */
+  link?: string
+}
+
+export type Role = {
+  role: string
+  company: string
+  place: string
+  period: string
+  points: string[]
+  stack?: string[]
 }
 
 export const profile = data.profile
@@ -23,7 +46,8 @@ export const sections = data.sections
 export const about = data.about
 export const skills: { group: string; items: string[] }[] = data.skills
 export const projects = data.projects as Project[]
-export const experience = data.experience
+export const experience = data.experience as Role[]
+export const participations = data.participations as Participation[]
 export const education = data.education
 export const certificates = data.certificates
 export const freelance = data.freelance
@@ -49,6 +73,7 @@ export const nav = [
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
+  { id: 'participations', label: 'Hackathons' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ]

@@ -60,6 +60,15 @@ export function Experience() {
                       </li>
                     ))}
                   </ul>
+                  {r.stack && r.stack.length > 0 && (
+                    <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`Stack used as ${r.role}`}>
+                      {r.stack.map((t) => (
+                        <li key={t} className="chip">
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               ))}
             </ol>

@@ -8,6 +8,7 @@ import { About } from './sections/About'
 import { Skills } from './sections/Skills'
 import { Projects } from './sections/Projects'
 import { Experience } from './sections/Experience'
+import { Participations } from './sections/Participations'
 import { Education } from './sections/Education'
 import { Contact } from './sections/Contact'
 
@@ -20,6 +21,7 @@ createRoot(document.getElementById('root')!).render(
       <Skills />
       <Projects />
       <Experience />
+      <Participations />
       <Education />
       <Contact />
     </main>

@@ -108,6 +108,9 @@ function body(c: Content) {
               .join(' · ')}</p></article>`,
         )
         .join('')}</section>
+      <section><h2>Hackathons &amp; events</h2>${c.participations
+        .map((x) => `<article><h3>${esc(x.title)} — ${esc(x.organizer)}</h3><p>${esc(x.type)} · ${esc(x.date)}</p><p>${esc(x.description)}</p></article>`)
+        .join('')}</section>
       <section><h2>Skills</h2>${c.skills.map((s) => `<p><strong>${esc(s.group)}:</strong> ${esc(s.items.join(', '))}</p>`).join('')}</section>
       <section><h2>Education</h2>${c.education
         .map((e) => `<p><strong>${esc(e.school)}</strong>, ${esc(e.place)} — ${esc(e.degree)} (${esc(e.period)})</p>`)
